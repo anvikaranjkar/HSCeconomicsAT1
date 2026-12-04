@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook | Indonesia HSC Economics</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="workspace.css">
+<script src="study-config.js" defer></script>
+<script src="study-storage.js" defer></script>
+<script src="study-workspace.js" defer></script>
+</head>
+<body>
+<header class="hero sub-hero"><div class="wrap">
+  <p class="eyebrow">HSC Economics · Assessment 1</p>
+  <h1>Notebook</h1>
+  <p class="subtitle">Save highlights and write your own notes as you work through Indonesia.</p>
+</div></header>
+<nav class="nav" aria-label="Site links"><div class="wrap nav-inner"><a href="index.html">Study home</a><a href="notes.html">Revision notes</a><a href="index.html#skeleton">Question plans</a><a href="practice-essay.html">Model essay</a><a href="index.html#stats">Evidence bank</a></div></nav>
+<nav class="workspace-nav" aria-label="Study workspace" data-no-highlight><div class="wrap workspace-links"><a href="study-topics.html#growth">Economic growth</a><a href="study-topics.html#development">Economic development</a><a href="study-topics.html#sustainability">Environmental sustainability</a><a href="syllabus.html">Syllabus</a><a href="notebook.html" aria-current="page">Notebook</a></div></nav>
+<main class="wrap workspace-main">
+
+  <p class="workspace-status" id="workspace-save-status" role="status" data-no-highlight>Loading your notebook…</p>
+  <div class="notebook-layout">
+    <section class="notebook-compose" id="make-note" data-no-highlight>
+      <h2>Add a note</h2>
+      <form id="note-editor" hidden>
+        <label>Title <input name="title" maxlength="120" placeholder="Optional"></label>
+        <label>Note <textarea name="body" rows="6" maxlength="10000" required placeholder="Write a mechanism, question or reminder"></textarea></label>
+        <button class="workspace-button" type="submit">Save note</button>
+        <button type="button" class="workspace-button secondary" id="cancel-edit" hidden>Cancel edit</button>
+      </form>
+      <p>To highlight the website, select some text on a study page and choose a colour from the toolbar that appears.</p>
+      <noscript><p>Enable JavaScript to save highlights and notes.</p></noscript>
+    </section>
+    <section id="saved-notes" data-no-highlight>
+      <h2>Saved notes and highlights</h2>
+      <div class="notebook-filters" id="note-filters" hidden>
+        <label>Search <input type="search" id="note-search" placeholder="Search your notebook"></label>
+        <label>Show <select id="note-filter"><option value="">Everything</option><option value="note">Notes</option><option value="highlight">Highlights</option></select></label>
+      </div>
+      <p id="notebook-empty"></p>
+      <div id="notebook-items"></div>
+    </section>
+  </div>
+  <section id="study-sync" data-no-highlight>
+    <h2>Supabase sync</h2>
+    <p>Checkpoints, notes and highlights save on this device as you work. Sign in to sync them privately across devices once your Supabase project is configured.</p>
+    <div class="sync-panel" id="sync-panel" hidden>
+      <p id="sync-info" aria-live="polite"></p>
+      <details id="project-settings">
+        <summary>Supabase project settings</summary>
+        <p>Use your project URL and public publishable key here. These settings are saved for this browser.</p>
+        <form id="sync-settings" autocomplete="off">
+          <label>Project URL <input type="url" name="project" placeholder="https://your-project.supabase.co" required></label>
+          <label>Publishable key <input name="key" placeholder="sb_publishable_…" required spellcheck="false"></label>
+          <button class="workspace-button" type="submit">Save project settings</button>
+        </form>
+        <p><a href="SUPABASE.md">Read the setup steps</a> · <a href="supabase-setup.sql" download>Download the database setup SQL</a></p>
+      </details>
+      <form id="sync-sign-in" hidden>
+        <label>Email <input type="email" name="email" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="workspace-button" type="submit">Sign in to sync</button>
+      </form>
+      <div id="sync-actions" hidden>
+        <button class="workspace-button" type="button" id="sync-now">Sync now</button>
+        <button class="workspace-button secondary" type="button" id="sync-sign-out">Sign out</button>
+        <button class="workspace-button secondary" type="button" id="sync-import-local" hidden>Bring local work into this account</button>
+      </div>
+      <p id="sync-error" class="workspace-error" role="alert"></p>
+    </div>
+    <details class="backup-panel" id="study-backup" hidden>
+      <summary>Backup and restore</summary>
+      <p>Download your study data as a file, or merge a previous backup into this notebook.</p>
+      <button class="workspace-button secondary" type="button" id="export-work">Download backup</button>
+      <label>Restore a backup <input type="file" id="import-work" accept=".json,application/json"></label>
+    </details>
+  </section>
+
+</main>
+<footer class="wrap footer"><a href="index.html">Study home</a> · <a href="exam-guide.html">Writing guide</a></footer>
+</body>
+</html>

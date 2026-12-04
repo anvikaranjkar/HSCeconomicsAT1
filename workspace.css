@@ -1,0 +1,227 @@
+:root {
+  --study-red:#a12937;
+  --study-red-bg:#fff1f1;
+  --study-amber:#8a5200;
+  --study-amber-bg:#fff6de;
+  --study-green:#1e6748;
+  --study-green-bg:#eaf6ed;
+  --study-yellow:#fbe29a;
+  --study-mark-green:#bee6c6;
+  --study-blue:#c7e0fc;
+  --study-pink:#f8ccda;
+}
+.workspace-nav {
+  background:#e5f0eb;
+  border-bottom:1px solid var(--line);
+}
+.workspace-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0 21px;
+}
+.workspace-links a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:3px 0;
+  font-size:.875rem;
+  line-height:1.35;
+  font-weight:700;
+  text-decoration:none;
+}
+.workspace-links a:hover,.workspace-links a[aria-current="page"] { text-decoration:underline; }
+.workspace-main { padding-top:21px; }
+.workspace-main h2 { font-size:clamp(1.8rem,4vw,2.65rem); }
+.workspace-main h3 { margin-top:0; }
+.workspace-main section { padding-block:28px; }
+.topic-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:7px;
+  background:var(--tint);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+.topic-tabs a {
+  flex:1 1 165px;
+  text-align:center;
+  padding:9px 12px;
+  font-weight:730;
+  text-decoration:none;
+  border-radius:6px;
+}
+.topic-tabs a:hover { background:#dcece7; }
+.topic-tabs a[aria-current="location"] { color:white; background:var(--forest); }
+.topic-panel { scroll-margin-top:18px; }
+.topic-progress,.syllabus-progress,.workspace-status {
+  font-size:.9rem;
+  color:var(--muted);
+  font-weight:700;
+}
+.topic-progress:empty,.workspace-error:empty,#notebook-empty:empty { display:none; }
+.growth-drills summary,.syllabus-card summary,.sync-panel summary,.backup-panel summary {
+  cursor:pointer;
+  font-weight:730;
+  color:var(--forest);
+  padding:6px 0;
+}
+.checkpoint-grid,.syllabus-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.checkpoint-card,.syllabus-card,.notebook-item,.sync-panel,.backup-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:17px 19px;
+}
+.checkpoint-card,.syllabus-card { border-left:4px solid var(--line); }
+.checkpoint-card[data-progress="red"],.syllabus-card[data-progress="red"] {
+  border-left-color:var(--study-red);
+  background:var(--study-red-bg);
+}
+.checkpoint-card[data-progress="amber"],.syllabus-card[data-progress="amber"] {
+  border-left-color:var(--study-amber);
+  background:var(--study-amber-bg);
+}
+.checkpoint-card[data-progress="green"],.syllabus-card[data-progress="green"] {
+  border-left-color:var(--study-green);
+  background:var(--study-green-bg);
+}
+.checkpoint-card h3,.syllabus-card h3 { font-size:1.16rem; }
+.recall {
+  border-top:1px solid var(--line);
+  padding-top:11px;
+  font-size:.96rem;
+}
+.checkpoint-control { border:0; padding:0; margin:12px 0 10px; min-inline-size:0; }
+.checkpoint-control legend { font-size:.88rem; font-weight:730; color:var(--forest); padding:0; }
+.checkpoint-choices { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
+.checkpoint-choice { position:relative; cursor:pointer; color:var(--ink); }
+.checkpoint-choice input { position:absolute; inset:0; margin:0; opacity:0; width:100%; cursor:pointer; }
+.checkpoint-choice span {
+  display:flex;
+  align-items:center;
+  min-height:37px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:5px 8px;
+  font-size:.86rem;
+  font-weight:650;
+  white-space:nowrap;
+}
+.checkpoint-choice input:focus-visible + span { outline:2px solid var(--accent); outline-offset:2px; }
+.checkpoint-choice input:checked + span { color:white; background:var(--muted); border-color:transparent; }
+.checkpoint-choice[data-status="red"] input:checked + span { background:var(--study-red); }
+.checkpoint-choice[data-status="amber"] input:checked + span { background:var(--study-amber); }
+.checkpoint-choice[data-status="green"] input:checked + span { background:var(--study-green); }
+.syllabus-links { font-size:.86rem; color:var(--muted); margin:10px 0 0; }
+.syllabus-links .cite { font-size:.89em; }
+.syllabus-card details ul { margin:5px 0 0; font-size:.92rem; }
+.syllabus-progress { margin-bottom:0; }
+.notebook-layout {
+  display:grid;
+  grid-template-columns:minmax(0,0.85fr) minmax(0,1.35fr);
+  gap:36px;
+  border-block:1px solid var(--line);
+}
+.notebook-layout section { min-width:0; border-bottom:0; }
+.workspace-main form label,.notebook-filters label,.backup-panel label { display:grid; gap:5px; min-width:0; font-size:.94rem; font-weight:680; }
+.workspace-main form label { margin-bottom:11px; }
+.workspace-main :is(input:not([type="radio"]),textarea,select) {
+  min-width:0;
+  width:100%;
+  border:1px solid #a7bcb5;
+  border-radius:6px;
+  padding:8px 10px;
+  color:var(--ink);
+  background:white;
+  font:inherit;
+}
+.workspace-main input[type="file"] { margin-top:3px; max-width:410px; }
+.workspace-main textarea { resize:vertical; min-height:105px; }
+.workspace-main :is(input,textarea,select):focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+.workspace-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:6px 10px;
+  border:1px solid var(--forest);
+  background:var(--forest);
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+  font:700 .9rem/1.45 system-ui,sans-serif;
+}
+.workspace-button.secondary { background:white; color:var(--forest); }
+.workspace-button:hover { filter:brightness(.91); }
+.workspace-button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.workspace-button:disabled { cursor:default; opacity:.55; }
+.notebook-compose .workspace-button { margin-bottom:9px; }
+.notebook-filters { display:grid; gap:10px; grid-template-columns:1.4fr 1fr; margin-bottom:12px; }
+.notebook-item { margin:0 0 10px; border-left:4px solid var(--line); }
+.notebook-item[data-colour="yellow"] { border-left-color:#bb8711; }
+.notebook-item[data-colour="green"] { border-left-color:#409655; }
+.notebook-item[data-colour="blue"] { border-left-color:#3b80bc; }
+.notebook-item[data-colour="pink"] { border-left-color:#bf5b7d; }
+.notebook-item h3 { margin-bottom:8px; }
+.notebook-item blockquote { padding:0; margin:0 0 12px; }
+.notebook-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.notebook-item-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.notebook-item-actions a { font-size:.9rem; font-weight:700; }
+.sync-panel form { width:min(550px,100%); margin-bottom:13px; }
+.sync-panel details { margin-bottom:12px; }
+.sync-panel #sync-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.workspace-error { color:var(--study-red); margin:12px 0 0; }
+.backup-panel { margin-top:12px; }
+.backup-panel button { margin-bottom:10px; }
+.highlight-toolbar,.workspace-toast {
+  position:fixed;
+  z-index:5;
+  bottom:max(14px,env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100vw - 24px);
+  background:#163c3b;
+  border-radius:10px;
+  padding:8px 10px;
+  box-shadow:0 4px 22px #142e3444;
+  color:white;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  font-size:.88rem;
+}
+.highlight-caption { font-weight:720; padding:4px; }
+.workspace-toast { z-index:6; }
+.highlight-toolbar .highlight-swatch { color:var(--ink); border-color:transparent; padding-inline:8px; }
+.highlight-toolbar .highlight-swatch:focus-visible { outline:2px solid white; }
+[data-colour="yellow"].highlight-swatch,mark[data-study-mark="yellow"] { background:var(--study-yellow); }
+[data-colour="green"].highlight-swatch,mark[data-study-mark="green"] { background:var(--study-mark-green); }
+[data-colour="blue"].highlight-swatch,mark[data-study-mark="blue"] { background:var(--study-blue); }
+[data-colour="pink"].highlight-swatch,mark[data-study-mark="pink"] { background:var(--study-pink); }
+::highlight(economics-yellow) { background-color:#fbe29a; color:#192c30; }
+::highlight(economics-green) { background-color:#bee6c6; color:#192c30; }
+::highlight(economics-blue) { background-color:#c7e0fc; color:#192c30; }
+::highlight(economics-pink) { background-color:#f8ccda; color:#192c30; }
+@media(max-width:740px) {
+  .checkpoint-grid,.syllabus-grid,.notebook-layout { grid-template-columns:1fr; }
+  .notebook-layout { gap:2px; }
+  .workspace-links { gap:0 14px; }
+  .workspace-links a { min-height:38px; }
+  .checkpoint-card,.syllabus-card,.notebook-item,.sync-panel,.backup-panel { padding:14px; }
+}
+@media print {
+  .workspace-nav,.topic-tabs,.checkpoint-control,.highlight-toolbar,.workspace-toast,.notebook-item-actions,
+  .notebook-filters,.sync-panel,.backup-panel { display:none; }
+}
