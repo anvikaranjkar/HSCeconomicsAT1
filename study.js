@@ -62,3 +62,60 @@ document.addEventListener('click', (event) => {
 });
 window.addEventListener('hashchange', () => openLinkedPlan(location.hash));
 openLinkedPlan(location.hash);
+
+const model = document.querySelector('#labelled-model');
+if (model && location.hash === '#labelled-model') model.open = true;
+
+const copyEssayButtons = document.querySelectorAll('[data-copy-essay]');
+for (const button of copyEssayButtons) {
+  const essay = document.getElementById(button.dataset.copyEssay);
+  const question = document.querySelector('.hero .subtitle');
+  const status = document.querySelector('#copy-status');
+
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const sections = Array.from(essay.children, (section) => section.textContent.trim());
+    const plainText = [question.textContent.trim(), ...sections].join('\n\n');
+
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob(['<p><strong>', question.innerHTML, '</strong></p>', essay.innerHTML], { type: 'text/html' }),
+        'text/plain': new Blob([plainText], { type: 'text/plain' }),
+      })]);
+      status.textContent = 'Essay copied. Paste it into Google Docs.';
+    } catch {
+      try {
+        await navigator.clipboard.writeText(plainText);
+        status.textContent = 'Essay copied. Paste it into Google Docs.';
+      } catch {
+        const panel = essay.closest('details');
+        if (panel) panel.open = true;
+        const range = document.createRange();
+        range.selectNodeContents(essay);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Essay selected. Press Command+C on Mac or Ctrl+C on Windows, then paste it into Google Docs.';
+      }
+    }
+  });
+}
+
+const mixedPractice = document.querySelector('#mixed-practice');
+if (mixedPractice) {
+  const draw = mixedPractice.querySelector('button');
+  const prompt = mixedPractice.querySelector('#mixed-prompt');
+  const planLink = mixedPractice.querySelector('#mixed-plan-link');
+  const questions = Array.from(document.querySelectorAll('.prompt-group:not(#scope-extra) .question-plan'));
+  let previous;
+  mixedPractice.hidden = false;
+
+  draw.addEventListener('click', () => {
+    const available = questions.filter((question) => question !== previous);
+    const question = available[Math.floor(Math.random() * available.length)];
+    previous = question;
+    prompt.textContent = question.querySelector('.plan-prompt').textContent;
+    planLink.href = '#' + question.id;
+    planLink.hidden = false;
+  });
+}

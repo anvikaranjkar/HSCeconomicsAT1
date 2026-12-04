@@ -1,10 +1,14 @@
 # Indonesia HSC Economics
 
-Open `index.html` to revise locally. The Revision notes and Diagram lessons pages are linked on the home screen. Keep the entire `diagrams/` directory with the other extracted files.
+Open `index.html` to revise locally. The Revision notes, Practice essay and assessment writing guide are linked on the home screen. Unseen questions and PDEEAL plans are grouped by objective combination. Use Copy essay on the practice page to paste the prose response into Google Docs, or Copy with PDEEAL labels to copy the scaffold. The indicator guide in Revision notes explains how to scope an unseen question using real GDP, GNI, HDI and environmental measures.
+
+## Essay structure
+
+Use PDEEAL for each body paragraph: Point, Define, Example, Explain, Analyse, Link. Keep introductions and conclusions focused on the overall judgement. Use Explain to trace how the dated example affects the outcome in the question.
 
 ## Deploy on Vercel
 
-1. Extract the ZIP. Upload the extracted files to the branch Vercel deploys from. `index.html` and `vercel.json` should be side by side at the top level of that branch.
+1. Extract the ZIP. Replace the old website files in the branch Vercel deploys from with the contents of a clean extraction. `index.html` and `vercel.json` should be side by side at the top level of that branch.
 2. In Vercel, open **Project Settings → Build and Deployment**. Set **Root Directory** to the folder that contains both files. Leave it at the repository root if both files are at the top level. The included configuration selects the **Other** preset, skips installation and build, and serves that directory.
 3. After the new commit deploys, open **Deployments → newest Ready deployment → Visit**. Open the hostname directly to reach the homepage.
 
